@@ -1,0 +1,61 @@
+{
+  "manifestVersion": 2,
+  "id": "cache-clock",
+  "name": "Cache Clock",
+  "version": "0.1.0",
+  "description": "Shows how long each Claude chat's prompt cache stays warm: a status bar item and a panel of all recent chats.",
+  "engines": {
+    "orca": ">=1.4.259"
+  },
+  "execution": "trusted-worker",
+  "pluginApi": 1,
+  "main": "src/worker.ts",
+  "capabilities": [
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    },
+    {
+      "kind": "agent:read"
+    },
+    {
+      "kind": "history:read"
+    }
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "id": "cache-clock.show",
+        "title": "Cache Clock: Show chats"
+      }
+    ],
+    "events": [
+      {
+        "on": "workspace.changed"
+      },
+      {
+        "on": "agent.status.changed"
+      }
+    ],
+    "statusBarItems": [
+      {
+        "id": "cache",
+        "text": "Cache",
+        "icon": "gauge",
+        "tooltip": "Prompt cache: no Claude chats here",
+        "command": "cache-clock.show"
+      }
+    ],
+    "panels": [
+      {
+        "id": "chats",
+        "title": "Cache Clock",
+        "icon": "gauge",
+        "entry": "src/panel.tsx",
+        "ui": "components"
+      }
+    ]
+  }
+}
